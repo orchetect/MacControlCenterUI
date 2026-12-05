@@ -21,6 +21,7 @@ public struct MenuScrollView: View, MacControlCenterMenuItem {
 
     @State private var scrollPosition: CGPoint = .zero
     @State private var contentHeight: CGFloat = .zero
+    private let indicatorMargin: CGFloat = 7.0
 
     public init(
         maxHeight: CGFloat = 300,
@@ -47,7 +48,7 @@ public struct MenuScrollView: View, MacControlCenterMenuItem {
 
             VStack(spacing: 0) {
                 Group {
-                    if scrollPosition.y < -1 {
+                    if isScrolledPastStart {
                         Image(systemName: "chevron.compact.up")
                             .foregroundColor(.secondary)
                             .frame(maxWidth: .infinity)
@@ -60,7 +61,7 @@ public struct MenuScrollView: View, MacControlCenterMenuItem {
                 Spacer()
 
                 Group {
-                    if scrollPosition.y > maxHeight - contentHeight {
+                    if isScrolledPriorToEnd {
                         Image(systemName: "chevron.compact.down")
                             .foregroundColor(.secondary)
                             .frame(maxWidth: .infinity)
@@ -82,11 +83,19 @@ public struct MenuScrollView: View, MacControlCenterMenuItem {
 
     private var isScrollDisabled: Bool {
         guard disableScrollIfFullContentIsVisible else { return false }
-        return isFullContentIsVisible
+        return isFullContentVisible
     }
 
-    private var isFullContentIsVisible: Bool {
+    private var isFullContentVisible: Bool {
         contentHeight <= maxHeight
+    }
+
+    private var isScrolledPastStart: Bool {
+        scrollPosition.y < (-1 - indicatorMargin)
+    }
+
+    private var isScrolledPriorToEnd: Bool {
+        scrollPosition.y >= (maxHeight - contentHeight + indicatorMargin)
     }
 }
 

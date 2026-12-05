@@ -11,29 +11,26 @@ import SwiftUI
 
 // idea from https://swiftwithmajid.com/2020/09/24/mastering-scrollview-in-swiftui/
 
-/// ScrollView that provides bindable scale and scroll offset.
+/// ScrollView that provides bindable scroll offset.
 struct ObservableScrollView<Content: View>: View, MacControlCenterMenuItem {
     let axes: Axis.Set
     let showsIndicators: Bool
     @Binding var offset: CGPoint
-    @Binding var scaling: CGFloat
     let content: Content
     @Binding var contentHeight: CGFloat
 
-    private let coordSpace = UUID().uuidString
+    private let coordSpace = "ScrollView"
 
     init(
         _ axes: Axis.Set = .vertical,
         showsIndicators: Bool = true,
         offset: Binding<CGPoint> = .constant(.zero),
-        scaling: Binding<CGFloat> = .constant(1.0),
         contentHeight: Binding<CGFloat>,
         @ViewBuilder content: () -> Content
     ) {
         self.axes = axes
         self.showsIndicators = showsIndicators
         _offset = offset
-        _scaling = scaling
         self.content = content()
         _contentHeight = contentHeight
     }
@@ -54,15 +51,6 @@ struct ObservableScrollView<Content: View>: View, MacControlCenterMenuItem {
                         VStack {
                             content
                         }
-                        .scaleEffect(scaling)
-                        .gesture(
-                            MagnificationGesture()
-                                .onChanged { value in
-                                    withAnimation {
-                                        scaling = value.magnitude
-                                    }
-                                }
-                        )
                         GeometryReader { geometry in
                             Color.clear
                                 .onReceive(Just(geometry.size)) { newValue in
