@@ -19,7 +19,7 @@ struct ObservableScrollView<Content: View>: View, MacControlCenterMenuItem {
     let content: Content
     @Binding var contentHeight: CGFloat
 
-    private let coordSpace = UUID().uuidString
+    private let coordSpace = "ScrollView"
 
     init(
         _ axes: Axis.Set = .vertical,
