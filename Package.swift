@@ -9,7 +9,7 @@ let package = Package(
         .library(name: "MacControlCenterUI", targets: ["MacControlCenterUI"])
     ],
     dependencies: [
-        .package(url: "https://github.com/orchetect/MenuBarExtraAccess", from: "1.3.1")
+        .package(url: "https://github.com/orchetect/MenuBarExtraAccess", from: "1.3.2")
     ],
     targets: [
         .target(name: "MacControlCenterUI", dependencies: ["MenuBarExtraAccess"])
