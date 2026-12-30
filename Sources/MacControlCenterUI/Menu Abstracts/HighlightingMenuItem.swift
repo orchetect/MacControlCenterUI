@@ -73,6 +73,14 @@ public struct HighlightingMenuItem<Content: View>: View, MacControlCenterMenuIte
                     setHighlight(state: state)
                 }
             }
+            .onAppear {
+                // failsafe to avoid stuck hover state
+                setHighlight(state: false)
+            }
+            .onDisappear {
+                // failsafe to avoid stuck hover state
+                setHighlight(state: false)
+            }
             .onChange(of: isHighlighted) { newValue in
                 isHighlightedInternal = newValue
             }
