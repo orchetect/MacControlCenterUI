@@ -59,6 +59,24 @@ struct ContentView: View {
                         .textScale(.secondary)
                         .foregroundStyle(.secondary)
                     }
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        LabeledContent {
+                            DelayedTaskButtonView("Close Menu in 5 Seconds", after: .seconds(5)) {
+                                model.isMenuPresented = false
+                            }
+                        } label: {
+                            Text("Close Menu...")
+                        }
+
+                        Text("""
+                            This is a manual testing function primarily facilitating checking for persistent \
+                            mouse hover states of various UI elements.
+                            """
+                        )
+                        .textScale(.secondary)
+                        .foregroundStyle(.secondary)
+                    }
                 }
             }
             .formStyle(.grouped)
@@ -66,6 +84,6 @@ struct ContentView: View {
             .frame(maxWidth: 600)
         }
         .padding()
-        .frame(minWidth: 500, minHeight: 460)
+        .frame(minWidth: 500, minHeight: 500)
     }
 }
