@@ -7,6 +7,30 @@
 import AppKit
 import SwiftUI
 
+// MARK: - App Lifecycle & Global
+
+@MainActor
+func activateApp() {
+    NSApp.activate(ignoringOtherApps: true)
+}
+
+/// This still works on macOS 14 thankfully.
+@MainActor
+func showStandardAboutWindow() {
+    NSApp.sendAction(
+        #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
+        to: nil,
+        from: nil
+    )
+}
+
+@MainActor
+func quit() {
+    NSApp.terminate(nil)
+}
+
+// MARK: - Utilities
+
 /// Returns the icon image for the application with the given bundle ID.
 /// If the application does not exist or cannot be found, a blank image placeholder is returned.
 func appIcon(for bundleID: String) -> Image {

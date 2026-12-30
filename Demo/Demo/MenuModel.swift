@@ -9,6 +9,7 @@ import MenuBarExtraAccess
 import SwiftUI
 
 @MainActor @Observable class MenuModel {
+    var isMenuBarExtraTitleShown: Bool = false
     var isMenuPresented: Bool = false
 
     var isEnabled = true

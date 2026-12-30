@@ -24,34 +24,17 @@ struct DemoApp: App {
             SettingsView()
         }
 
-        MenuBarExtra("MacControlCenterUI Demo", systemImage: "message.fill") {
+        MenuBarExtra {
             MenuView()
                 .environment(model)
+        } label: {
+            Image(systemName: "message.fill")
+            if model.isMenuBarExtraTitleShown {
+                Text("Demo")
+            }
         }
         .menuBarExtraAccess(isPresented: $model.isMenuPresented) // required for menu builder
         .menuBarExtraStyle(.window) // required for menu builder
         .windowResizability(.contentSize) // this modifier is not necessary; it may affect menu height animations. YMMV.
     }
-}
-
-// MARK: App Lifecycle & Global
-
-@MainActor
-func activateApp() {
-    NSApp.activate(ignoringOtherApps: true)
-}
-
-/// This still works on macOS 14 thankfully.
-@MainActor
-func showStandardAboutWindow() {
-    NSApp.sendAction(
-        #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
-        to: nil,
-        from: nil
-    )
-}
-
-@MainActor
-func quit() {
-    NSApp.terminate(nil)
 }

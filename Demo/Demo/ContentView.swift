@@ -31,7 +31,6 @@ struct ContentView: View {
                             }
                         } label: {
                             Text("Randomize Menu State")
-
                         }
 
                         Text("""
@@ -45,25 +44,56 @@ struct ContentView: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         LabeledContent {
-                            HStack {
-                                if delayedTask != nil {
-                                    ProgressView()
-                                        .progressViewStyle(.circular)
-                                        .controlSize(.small)
-                                }
-
-                                Button("Randomize in 5 Seconds") {
-                                    startDelayedStateRandomization()
-                                }
-                                .disabled(delayedTask != nil)
+                            DelayedTaskButtonView("Randomize in 5 Seconds", after: .seconds(5)) {
+                                model.randomizeState()
                             }
                         } label: {
-                            Text("Randomize Menu State")
+                            Text("Randomize Menu State...")
                         }
 
                         Text("""
                             Randomizing menu state while the menu is open allows testing the behavior \
                             of menu animations when state changes while the menu is visible.
+                            """
+                        )
+                        .textScale(.secondary)
+                        .foregroundStyle(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        LabeledContent {
+                            DelayedTaskButtonView("Close Menu in 5 Seconds", after: .seconds(5)) {
+                                model.isMenuPresented = false
+                            }
+                        } label: {
+                            Text("Close Menu...")
+                        }
+
+                        Text("""
+                            This is a manual testing function primarily facilitating checking for persistent \
+                            mouse hover states of various UI elements.
+                            """
+                        )
+                        .textScale(.secondary)
+                        .foregroundStyle(.secondary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        LabeledContent {
+                            DelayedTaskButtonView("Show MenuBarExtra Title for 5 Seconds", after: .seconds(5)) {
+                                model.isMenuBarExtraTitleShown = true
+                            } onEnd: {
+                                model.isMenuBarExtraTitleShown = false
+                            }
+                        } label: {
+                            Text("Show Title...")
+                        }
+
+                        Text("""
+                            This is a manual testing function primarily facilitating checking for persistent \
+                            mouse hover states of various UI elements that may happen as a result of the menu \
+                            window moving due to the menubar extra's size or position changing while the menu \
+                            is open and while the user moves the mouse within it.
                             """
                         )
                         .textScale(.secondary)
@@ -76,20 +106,6 @@ struct ContentView: View {
             .frame(maxWidth: 600)
         }
         .padding()
-        .frame(minWidth: 500, minHeight: 460)
-    }
-
-    private func startDelayedStateRandomization() {
-        // cancel pending task, if any
-        delayedTask?.cancel()
-        delayedTask = nil
-
-        // start new delayed task
-        delayedTask = Task {
-            try await Task.sleep(for: .seconds(5))
-            model.randomizeState()
-            delayedTask?.cancel()
-            delayedTask = nil
-        }
+        .frame(minWidth: 500, minHeight: 620)
     }
 }
