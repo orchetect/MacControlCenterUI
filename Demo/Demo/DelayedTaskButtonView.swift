@@ -9,18 +9,21 @@ import SwiftUI
 struct DelayedTaskButtonView: View {
     let label: String
     let delay: Duration
-    let action: () -> Void
+    let onClick: (() -> Void)?
+    let onEnd: () -> Void
 
     @State private var task: Task<Void, any Error>?
 
     init(
         _ label: String,
         after delay: Duration,
-        action: @escaping () -> Void
+        onClick: (() -> Void)? = nil,
+        onEnd: @escaping () -> Void
     ) {
         self.label = label
         self.delay = delay
-        self.action = action
+        self.onClick = onClick
+        self.onEnd = onEnd
     }
 
     var body: some View {
@@ -45,8 +48,9 @@ struct DelayedTaskButtonView: View {
 
         // start new delayed task
         task = Task {
+            onClick?()
             try await Task.sleep(for: delay)
-            action()
+            onEnd()
             stop()
         }
     }

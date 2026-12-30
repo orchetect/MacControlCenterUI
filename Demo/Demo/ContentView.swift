@@ -77,6 +77,28 @@ struct ContentView: View {
                         .textScale(.secondary)
                         .foregroundStyle(.secondary)
                     }
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        LabeledContent {
+                            DelayedTaskButtonView("Show MenuBarExtra Title for 5 Seconds", after: .seconds(5)) {
+                                model.isMenuBarExtraTitleShown = true
+                            } onEnd: {
+                                model.isMenuBarExtraTitleShown = false
+                            }
+                        } label: {
+                            Text("Show Title...")
+                        }
+
+                        Text("""
+                            This is a manual testing function primarily facilitating checking for persistent \
+                            mouse hover states of various UI elements that may happen as a result of the menu \
+                            window moving due to the menubar extra's size or position changing while the menu \
+                            is open and while the user moves the mouse within it.
+                            """
+                        )
+                        .textScale(.secondary)
+                        .foregroundStyle(.secondary)
+                    }
                 }
             }
             .formStyle(.grouped)
@@ -84,6 +106,6 @@ struct ContentView: View {
             .frame(maxWidth: 600)
         }
         .padding()
-        .frame(minWidth: 500, minHeight: 500)
+        .frame(minWidth: 500, minHeight: 620)
     }
 }

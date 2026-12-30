@@ -24,9 +24,14 @@ struct DemoApp: App {
             SettingsView()
         }
 
-        MenuBarExtra("MacControlCenterUI Demo", systemImage: "message.fill") {
+        MenuBarExtra {
             MenuView()
                 .environment(model)
+        } label: {
+            Image(systemName: "message.fill")
+            if model.isMenuBarExtraTitleShown {
+                Text("Demo")
+            }
         }
         .menuBarExtraAccess(isPresented: $model.isMenuPresented) // required for menu builder
         .menuBarExtraStyle(.window) // required for menu builder
