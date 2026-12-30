@@ -150,7 +150,7 @@ public struct MenuDisclosureGroup<Label: View>: View, MacControlCenterMenuItem {
             isHighlighted = state
         }
         .onChange(of: isEnabled) { newValue in
-            if !isEnabled {
+            if !newValue {
                 isHighlighted = false
             }
         }
