@@ -44,20 +44,11 @@ struct ContentView: View {
 
                     VStack(alignment: .leading, spacing: 2) {
                         LabeledContent {
-                            HStack {
-                                if delayedTask != nil {
-                                    ProgressView()
-                                        .progressViewStyle(.circular)
-                                        .controlSize(.small)
-                                }
-
-                                Button("Randomize in 5 Seconds") {
-                                    startDelayedStateRandomization()
-                                }
-                                .disabled(delayedTask != nil)
+                            DelayedTaskButtonView("Randomize in 5 Seconds", after: .seconds(5)) {
+                                model.randomizeState()
                             }
                         } label: {
-                            Text("Randomize Menu State")
+                            Text("Randomize Menu State...")
                         }
 
                         Text("""
@@ -76,19 +67,5 @@ struct ContentView: View {
         }
         .padding()
         .frame(minWidth: 500, minHeight: 460)
-    }
-
-    private func startDelayedStateRandomization() {
-        // cancel pending task, if any
-        delayedTask?.cancel()
-        delayedTask = nil
-
-        // start new delayed task
-        delayedTask = Task {
-            try await Task.sleep(for: .seconds(5))
-            model.randomizeState()
-            delayedTask?.cancel()
-            delayedTask = nil
-        }
     }
 }
