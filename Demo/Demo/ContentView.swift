@@ -31,7 +31,6 @@ struct ContentView: View {
                             }
                         } label: {
                             Text("Randomize Menu State")
-
                         }
 
                         Text("""
